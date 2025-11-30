@@ -1,0 +1,1766 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pack Plan Explore - Travel Mate</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      width: 100%;
+      min-height: 100%;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      min-height: 100%;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Login Page Styles */
+    #login-page {
+      background: linear-gradient(135deg, #E8B4F0 0%, #C5A8E8 50%, #A0C4FF 100%);
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-container {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-text {
+      font-size: 36px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #E8B4F0, #9B7EBD);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 20px 0 10px 0;
+      letter-spacing: 2px;
+    }
+
+    .logo-subtitle {
+      color: #7B68A8;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .user-type-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .user-type-btn {
+      flex: 1;
+      padding: 14px;
+      border: 2px solid #E8B4F0;
+      background: white;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7B68A8;
+      transition: all 0.3s ease;
+    }
+
+    .user-type-btn:hover {
+      background: #FCE4EC;
+    }
+
+    .user-type-btn.active {
+      background: linear-gradient(135deg, #E8B4F0, #C5A8E8);
+      color: white;
+      border-color: #C5A8E8;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #5A4A7A;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #E8B4F0;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #C5A8E8;
+      box-shadow: 0 0 0 4px rgba(197, 168, 232, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .business-fields {
+      display: none;
+    }
+
+    .business-fields.active {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #E8B4F0, #9B7EBD);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(155, 126, 189, 0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Preferences Page */
+    #preferences-page {
+      background: linear-gradient(135deg, #FCE4EC 0%, #E8B4F0 100%);
+      width: 100%;
+      min-height: 100%;
+      padding: 60px 20px;
+    }
+
+    .preferences-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .preferences-container h2 {
+      color: #7B68A8;
+      font-size: 32px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .preferences-subtitle {
+      text-align: center;
+      color: #9B7EBD;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .country-select {
+      margin-bottom: 40px;
+    }
+
+    .country-select select {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #E8B4F0;
+      border-radius: 12px;
+      font-size: 16px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .destination-card {
+      border: 3px solid #E8B4F0;
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: white;
+      text-align: center;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(197, 168, 232, 0.3);
+    }
+
+    .destination-card.selected {
+      background: linear-gradient(135deg, #E8B4F0, #C5A8E8);
+      color: white;
+      border-color: #9B7EBD;
+    }
+
+    .destination-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .destination-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .destination-country {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .selected-count {
+      text-align: center;
+      color: #7B68A8;
+      margin-bottom: 24px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* Main App Styles */
+    #main-app {
+      width: 100%;
+      min-height: 100%;
+      background: linear-gradient(180deg, #FCE4EC 0%, #F5F5FF 100%);
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #E8B4F0, #C5A8E8);
+      padding: 20px 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .navbar-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .navbar-logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 2px;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-link.active {
+      background: white;
+      color: #7B68A8;
+    }
+
+    .search-section {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 40px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 20px 24px;
+      border: 3px solid #E8B4F0;
+      border-radius: 16px;
+      font-size: 18px;
+      background: white;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-bar:focus {
+      outline: none;
+      border-color: #C5A8E8;
+    }
+
+    .content-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      color: #7B68A8;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #E8B4F0, #C5A8E8);
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #5A4A7A;
+      margin-bottom: 12px;
+    }
+
+    .card-subtitle {
+      color: #7B68A8;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .card-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px solid #F5F5FF;
+    }
+
+    .card-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #E8B4F0;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      color: #FFB800;
+    }
+
+    .guide-info {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px solid #F5F5FF;
+    }
+
+    .guide-detail {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .guide-detail-label {
+      color: #9B7EBD;
+      font-weight: 600;
+    }
+
+    .guide-detail-value {
+      color: #5A4A7A;
+    }
+
+    .contact-section {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 50px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, #FCE4EC, #F5F5FF);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .contact-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: #7B68A8;
+      margin-bottom: 8px;
+    }
+
+    .contact-phone {
+      font-size: 20px;
+      color: #9B7EBD;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .contact-profession {
+      color: #7B68A8;
+      font-size: 15px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 12px 24px;
+      background: white;
+      border: 2px solid #E8B4F0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #7B68A8;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      background: #FCE4EC;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #E8B4F0, #C5A8E8);
+      color: white;
+      border-color: #C5A8E8;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #9B7EBD;
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navbar-links {
+        width: 100%;
+        justify-content: space-around;
+      }
+
+      .content-section {
+        padding: 20px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .destination-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Login Page -->
+  <div id="login-page" class="page active">
+   <div class="login-container">
+    <div class="logo-container">
+     <div class="logo-text" id="login-logo">
+      Pack Plan Explore
+     </div>
+     <div class="logo-subtitle" id="login-tagline">
+      YOUR JOURNEY, OUR PASSION
+     </div>
+    </div>
+    <div class="user-type-selector"><button class="user-type-btn active" data-type="traveler">Traveler</button> <button class="user-type-btn" data-type="host">Homestay Host</button> <button class="user-type-btn" data-type="guide">Guide</button>
+    </div>
+    <form id="login-form">
+     <div class="form-group"><label for="email">Email Address</label> <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required>
+     </div>
+     <div class="form-group"><label for="phone">Phone Number</label> <input type="tel" id="phone" name="tel" autocomplete="tel" placeholder="+91 9876543210" required>
+     </div>
+     <div class="form-group"><label for="password">Password</label> <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+     </div><!-- Business fields for hosts and guides -->
+     <div class="business-fields" id="business-fields">
+      <div class="form-group"><label for="business-name">Business/Professional Name</label> <input type="text" id="business-name" placeholder="Your homestay or professional name">
+      </div>
+      <div class="form-group"><label for="business-location">Location/City</label> <input type="text" id="business-location" placeholder="City where you operate">
+      </div>
+      <div class="form-group"><label for="business-description">Description</label> <textarea id="business-description" placeholder="Tell us about your homestay/services"></textarea>
+      </div>
+      <div class="form-group" id="guide-specialty"><label for="specialty">Specialty/Languages</label> <input type="text" id="specialty" placeholder="e.g., Adventure tours, Hindi/English">
+      </div>
+      <div class="form-group" id="guide-experience"><label for="experience">Years of Experience</label> <input type="number" id="experience" placeholder="0" min="0" max="50">
+      </div>
+     </div><button type="submit" class="submit-btn" id="login-submit">Continue</button>
+    </form>
+   </div>
+  </div><!-- Preferences Page -->
+  <div id="preferences-page" class="page">
+   <div class="preferences-container">
+    <h2>Welcome to Your Journey! ✈️</h2>
+    <p class="preferences-subtitle">Tell us about yourself and your travel dreams</p>
+    <div class="country-select"><label style="display: block; margin-bottom: 12px; color: #7B68A8; font-weight: 600;">Which country are you from?</label> <select id="country-input"> <option value="">Select your country</option> <option value="India">India 🇮🇳</option> <option value="USA">United States 🇺🇸</option> <option value="UK">United Kingdom 🇬🇧</option> <option value="Australia">Australia 🇦🇺</option> <option value="Canada">Canada 🇨🇦</option> <option value="Germany">Germany 🇩🇪</option> <option value="France">France 🇫🇷</option> <option value="Japan">Japan 🇯🇵</option> <option value="China">China 🇨🇳</option> <option value="Brazil">Brazil 🇧🇷</option> <option value="Other">Other</option> </select>
+    </div><label style="display: block; margin-bottom: 20px; color: #7B68A8; font-weight: 600; font-size: 18px;">Select at least 3 places you'd love to explore:</label>
+    <div class="selected-count" id="selected-count">
+     Selected: 0/3 (minimum)
+    </div>
+    <div class="destination-grid" id="destination-grid"></div><button class="submit-btn" id="preferences-submit" disabled>Start Exploring</button>
+   </div>
+  </div><!-- Main Application -->
+  <div id="main-app" class="page">
+   <nav class="navbar">
+    <div class="navbar-content">
+     <div class="navbar-logo" id="navbar-logo">
+      Pack Plan Explore
+     </div>
+     <div class="navbar-links"><a class="nav-link active" data-page="home">Home</a> <a class="nav-link" data-page="stays">Stays</a> <a class="nav-link" data-page="hosts">Hosts</a> <a class="nav-link" data-page="guides">Guides</a> <a class="nav-link" data-page="cities">Popular Cities</a> <a class="nav-link" data-page="bookings">My Bookings</a>
+     </div>
+    </div>
+   </nav>
+   <div class="search-section"><input type="text" class="search-bar" id="search-bar" placeholder="🔍 Search for destinations, homestays, guides, or cities...">
+   </div>
+   <div class="content-section"><!-- Home Page Content -->
+    <div id="home-content" class="page-content">
+     <h2 class="section-title">Seven Wonders of the World</h2>
+     <div class="cards-grid" id="wonders-grid"></div>
+     <h2 class="section-title">Featured Homestays Around the World</h2>
+     <div class="cards-grid" id="featured-stays-grid"></div>
+     <div class="contact-section">
+      <h2 class="section-title">Get in Touch with Our Team</h2>
+      <div class="contact-grid">
+       <div class="contact-card">
+        <div class="contact-name" id="contact-name-1">
+         MANASWINI
+        </div>
+        <div class="contact-phone" id="contact-phone-1">
+         📞 8316555538
+        </div>
+        <div class="contact-profession">
+         Travel Consultant
+        </div>
+       </div>
+       <div class="contact-card">
+        <div class="contact-name" id="contact-name-2">
+         JURI
+        </div>
+        <div class="contact-phone" id="contact-phone-2">
+         📞 8796533261
+        </div>
+        <div class="contact-profession">
+         Booking Specialist
+        </div>
+       </div>
+       <div class="contact-card">
+        <div class="contact-name" id="contact-name-3">
+         NIKILA
+        </div>
+        <div class="contact-phone" id="contact-phone-3">
+         📞 9989441981
+        </div>
+        <div class="contact-profession">
+         Customer Success Manager
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Stays Page Content -->
+    <div id="stays-content" class="page-content" style="display: none;">
+     <h2 class="section-title">Find Your Perfect Homestay</h2>
+     <div class="filter-buttons" id="stays-filters"></div>
+     <div class="cards-grid" id="stays-grid"></div>
+    </div><!-- Hosts Page Content -->
+    <div id="hosts-content" class="page-content" style="display: none;">
+     <h2 class="section-title">Meet Our Homestay Hosts</h2>
+     <div class="filter-buttons" id="hosts-filters"></div>
+     <div class="cards-grid" id="hosts-grid"></div>
+    </div><!-- Guides Page Content -->
+    <div id="guides-content" class="page-content" style="display: none;">
+     <h2 class="section-title">Professional Travel Guides</h2>
+     <div class="filter-buttons" id="guides-filters"></div>
+     <div class="cards-grid" id="guides-grid"></div>
+    </div><!-- Cities Page Content -->
+    <div id="cities-content" class="page-content" style="display: none;">
+     <h2 class="section-title">Explore Popular Cities</h2>
+     <div class="cards-grid" id="cities-grid"></div>
+    </div><!-- Bookings Page Content -->
+    <div id="bookings-content" class="page-content" style="display: none;">
+     <h2 class="section-title">My Bookings Dashboard</h2>
+     <div style="background: white; border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);">
+      <h3 style="color: #7B68A8; font-size: 24px; margin-bottom: 20px;">Book New Experience</h3>
+      <form id="booking-form">
+       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px;">
+        <div class="form-group"><label for="booking-type">Booking Type</label> <select id="booking-type" required style="width: 100%; padding: 14px; border: 2px solid #E8B4F0; border-radius: 12px; font-size: 15px;"> <option value="">Select type</option> <option value="stay">Homestay</option> <option value="guide">Guide Service</option> <option value="both">Homestay + Guide</option> </select>
+        </div>
+        <div class="form-group"><label for="booking-location">City/Location</label> <input type="text" id="booking-location" placeholder="Enter city" required style="width: 100%; padding: 14px; border: 2px solid #E8B4F0; border-radius: 12px; font-size: 15px;">
+        </div>
+        <div class="form-group"><label for="booking-checkin">Check-in Date</label> <input type="date" id="booking-checkin" required style="width: 100%; padding: 14px; border: 2px solid #E8B4F0; border-radius: 12px; font-size: 15px;">
+        </div>
+        <div class="form-group"><label for="booking-checkout">Check-out Date</label> <input type="date" id="booking-checkout" required style="width: 100%; padding: 14px; border: 2px solid #E8B4F0; border-radius: 12px; font-size: 15px;">
+        </div>
+        <div class="form-group"><label for="booking-guests">Number of Guests</label> <input type="number" id="booking-guests" min="1" max="20" value="2" required style="width: 100%; padding: 14px; border: 2px solid #E8B4F0; border-radius: 12px; font-size: 15px;">
+        </div>
+       </div><button type="submit" class="submit-btn" id="booking-submit">Create Booking</button>
+      </form>
+     </div>
+     <div id="bookings-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;"></div>
+     <div style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;"><button class="filter-btn active" data-status="all">All Bookings</button> <button class="filter-btn" data-status="upcoming">Upcoming</button> <button class="filter-btn" data-status="completed">Completed</button> <button class="filter-btn" data-status="cancelled">Cancelled</button>
+     </div>
+     <div class="cards-grid" id="bookings-grid"></div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Configuration object
+    const defaultConfig = {
+      site_title: "Pack Plan Explore",
+      tagline: "Your Journey, Our Passion",
+      background_color: "#FCE4EC",
+      surface_color: "#FFFFFF",
+      text_color: "#5A4A7A",
+      primary_action_color: "#E8B4F0",
+      secondary_action_color: "#C5A8E8",
+      font_family: "Segoe UI",
+      font_size: 16,
+      contact_name_1: "MANASWINI",
+      contact_phone_1: "8316555538",
+      contact_name_2: "JURI",
+      contact_phone_2: "8796533261",
+      contact_name_3: "NIKILA",
+      contact_phone_3: "9989441981"
+    };
+
+    // Data structure definitions
+    const destinations = [
+      { name: "Taj Mahal", country: "India", icon: "🕌" },
+      { name: "Great Wall", country: "China", icon: "🏯" },
+      { name: "Machu Picchu", country: "Peru", icon: "⛰️" },
+      { name: "Petra", country: "Jordan", icon: "🏛️" },
+      { name: "Colosseum", country: "Italy", icon: "🏟️" },
+      { name: "Christ Redeemer", country: "Brazil", icon: "✝️" },
+      { name: "Chichen Itza", country: "Mexico", icon: "🗿" },
+      { name: "Eiffel Tower", country: "France", icon: "🗼" },
+      { name: "Pyramids", country: "Egypt", icon: "🔺" },
+      { name: "Angkor Wat", country: "Cambodia", icon: "🛕" },
+      { name: "Santorini", country: "Greece", icon: "🏖️" },
+      { name: "Venice", country: "Italy", icon: "🚤" },
+      { name: "Dubai", country: "UAE", icon: "🏙️" },
+      { name: "Bali", country: "Indonesia", icon: "🌺" },
+      { name: "Maldives", country: "Maldives", icon: "🏝️" }
+    ];
+
+    const sevenWonders = [
+      { name: "Taj Mahal", location: "Agra, India", rating: 4.9, price: 2500, image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop" },
+      { name: "Great Wall of China", location: "Beijing, China", rating: 4.8, price: 3200, image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800&h=600&fit=crop" },
+      { name: "Machu Picchu", location: "Cusco, Peru", rating: 4.9, price: 4500, image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&h=600&fit=crop" },
+      { name: "Petra", location: "Ma'an, Jordan", rating: 4.7, price: 3800, image: "https://images.unsplash.com/photo-1578894381163-e72c17f2d2f5?w=800&h=600&fit=crop" },
+      { name: "Colosseum", location: "Rome, Italy", rating: 4.8, price: 3500, image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&h=600&fit=crop" },
+      { name: "Christ the Redeemer", location: "Rio de Janeiro, Brazil", rating: 4.7, price: 3000, image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=800&h=600&fit=crop" },
+      { name: "Chichen Itza", location: "Yucatan, Mexico", rating: 4.6, price: 2800, image: "https://images.unsplash.com/photo-1518638150340-f706e86654de?w=800&h=600&fit=crop" }
+    ];
+
+    const cities = [
+      { name: "Mumbai", state: "Maharashtra", country: "India", icon: "🌆", stays: 45 },
+      { name: "Delhi", state: "Delhi", country: "India", icon: "🏛️", stays: 52 },
+      { name: "Bengaluru", state: "Karnataka", country: "India", icon: "💻", stays: 38 },
+      { name: "Hyderabad", state: "Telangana", country: "India", icon: "🍛", stays: 34 },
+      { name: "Chennai", state: "Tamil Nadu", country: "India", icon: "🏖️", stays: 29 },
+      { name: "Kolkata", state: "West Bengal", country: "India", icon: "📚", stays: 27 },
+      { name: "Pune", state: "Maharashtra", country: "India", icon: "🎓", stays: 31 },
+      { name: "Jaipur", state: "Rajasthan", country: "India", icon: "🏰", stays: 33 },
+      { name: "Goa", state: "Goa", country: "India", icon: "🏝️", stays: 67 },
+      { name: "Shimla", state: "Himachal Pradesh", country: "India", icon: "⛰️", stays: 28 },
+      { name: "Darjeeling", state: "West Bengal", country: "India", icon: "🍵", stays: 24 },
+      { name: "Kashmir", state: "Jammu & Kashmir", country: "India", icon: "🏔️", stays: 26 },
+      { name: "Ooty", state: "Tamil Nadu", country: "India", icon: "🌲", stays: 22 },
+      { name: "Araku", state: "Andhra Pradesh", country: "India", icon: "☕", stays: 18 },
+      { name: "Kochi", state: "Kerala", country: "India", icon: "🚢", stays: 25 },
+      { name: "Vizag", state: "Andhra Pradesh", country: "India", icon: "⚓", stays: 21 },
+      { name: "Mysuru", state: "Karnataka", country: "India", icon: "👑", stays: 23 },
+      { name: "Ahmedabad", state: "Gujarat", country: "India", icon: "🕌", stays: 19 },
+      { name: "Lucknow", state: "Uttar Pradesh", country: "India", icon: "🍖", stays: 17 },
+      { name: "Chandigarh", state: "Chandigarh", country: "India", icon: "🏙️", stays: 20 },
+      { name: "Indore", state: "Madhya Pradesh", country: "India", icon: "🍜", stays: 16 },
+      { name: "Surat", state: "Gujarat", country: "India", icon: "💎", stays: 15 },
+      { name: "Nagpur", state: "Maharashtra", country: "India", icon: "🍊", stays: 14 },
+      { name: "Vadodara", state: "Gujarat", country: "India", icon: "🎨", stays: 13 },
+      { name: "Rajkot", state: "Gujarat", country: "India", icon: "🏏", stays: 12 }
+    ];
+
+    const homestays = [
+      { name: "Taj View Heritage Home", city: "Agra", state: "Uttar Pradesh", price: 2500, rating: 4.8, host: "Rajesh Kumar", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop" },
+      { name: "Mumbai Beach Villa", city: "Mumbai", state: "Maharashtra", price: 4500, rating: 4.9, host: "Priya Sharma", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop" },
+      { name: "Marine Drive Apartment", city: "Mumbai", state: "Maharashtra", price: 5200, rating: 4.8, host: "Karan Mehta", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" },
+      { name: "Bandra Heritage Bungalow", city: "Mumbai", state: "Maharashtra", price: 6000, rating: 4.9, host: "Meera Desai", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop" },
+      { name: "Juhu Beach House", city: "Mumbai", state: "Maharashtra", price: 5800, rating: 4.7, host: "Rohit Kapoor", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" },
+      { name: "Colaba Heritage Home", city: "Mumbai", state: "Maharashtra", price: 4800, rating: 4.6, host: "Anjali Nair", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" },
+      { name: "Delhi Heritage Haveli", city: "Delhi", state: "Delhi", price: 3800, rating: 4.7, host: "Amit Singh", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop" },
+      { name: "South Delhi Modern Villa", city: "Delhi", state: "Delhi", price: 4200, rating: 4.8, host: "Divya Malhotra", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop" },
+      { name: "Old Delhi Cultural Stay", city: "Delhi", state: "Delhi", price: 3200, rating: 4.6, host: "Rahul Khanna", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop" },
+      { name: "Connaught Place Apartment", city: "Delhi", state: "Delhi", price: 3900, rating: 4.7, host: "Simran Kaur", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" },
+      { name: "Bangalore Tech Stay", city: "Bengaluru", state: "Karnataka", price: 3200, rating: 4.6, host: "Sneha Reddy", image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&h=600&fit=crop" },
+      { name: "Indiranagar Loft", city: "Bengaluru", state: "Karnataka", price: 3600, rating: 4.7, host: "Aditya Kumar", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop" },
+      { name: "Whitefield Garden Home", city: "Bengaluru", state: "Karnataka", price: 3400, rating: 4.5, host: "Pooja Iyer", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop" },
+      { name: "Koramangala Artist Studio", city: "Bengaluru", state: "Karnataka", price: 3100, rating: 4.6, host: "Vikram Rao", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop" },
+      { name: "MG Road City Suite", city: "Bengaluru", state: "Karnataka", price: 3800, rating: 4.7, host: "Lakshmi Suresh", image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop" },
+      { name: "Goa Beach Paradise", city: "Goa", state: "Goa", price: 5500, rating: 4.9, host: "Maria D'Souza", image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&h=600&fit=crop" },
+      { name: "Anjuna Cliff House", city: "Goa", state: "Goa", price: 5000, rating: 4.8, host: "Carlos Fernandes", image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=600&fit=crop" },
+      { name: "Palolem Beach Cottage", city: "Goa", state: "Goa", price: 4800, rating: 4.7, host: "Rita Rodrigues", image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=600&fit=crop" },
+      { name: "Candolim Villa", city: "Goa", state: "Goa", price: 5200, rating: 4.8, host: "John Pereira", image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop" },
+      { name: "Morjim Peaceful Stay", city: "Goa", state: "Goa", price: 4600, rating: 4.6, host: "Angela Lobo", image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&h=600&fit=crop" },
+      { name: "Kashmir Valley View", city: "Kashmir", state: "Jammu & Kashmir", price: 4200, rating: 4.8, host: "Ahmad Khan", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop" },
+      { name: "Dal Lake Houseboat", city: "Kashmir", state: "Jammu & Kashmir", price: 4500, rating: 4.9, host: "Fatima Begum", image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=600&fit=crop" },
+      { name: "Gulmarg Ski Lodge", city: "Kashmir", state: "Jammu & Kashmir", price: 5000, rating: 4.8, host: "Ranjit Singh", image: "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=800&h=600&fit=crop" },
+      { name: "Shimla Hill Station Home", city: "Shimla", state: "Himachal Pradesh", price: 3600, rating: 4.7, host: "Neha Verma", image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=600&fit=crop" },
+      { name: "Mall Road Heritage House", city: "Shimla", state: "Himachal Pradesh", price: 3800, rating: 4.6, host: "Vinay Kumar", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=600&fit=crop" },
+      { name: "Kufri Mountain Retreat", city: "Shimla", state: "Himachal Pradesh", price: 3500, rating: 4.7, host: "Sheetal Negi", image: "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=800&h=600&fit=crop" },
+      { name: "Darjeeling Tea Estate Stay", city: "Darjeeling", state: "West Bengal", price: 3400, rating: 4.8, host: "Ravi Gupta", image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=600&fit=crop" },
+      { name: "Tiger Hill View Home", city: "Darjeeling", state: "West Bengal", price: 3600, rating: 4.7, host: "Ashok Thapa", image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop" },
+      { name: "Monastery View Cottage", city: "Darjeeling", state: "West Bengal", price: 3300, rating: 4.6, host: "Sunita Rai", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" },
+      { name: "Ooty Mountain Retreat", city: "Ooty", state: "Tamil Nadu", price: 3100, rating: 4.6, host: "Lakshmi Iyer", image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop" },
+      { name: "Botanical Garden Villa", city: "Ooty", state: "Tamil Nadu", price: 3300, rating: 4.7, host: "Manish Thakur", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop" },
+      { name: "Nilgiri Tea Estate Home", city: "Ooty", state: "Tamil Nadu", price: 3200, rating: 4.5, host: "Deepika Murugan", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop" },
+      { name: "Hyderabad Royal Stay", city: "Hyderabad", state: "Telangana", price: 3800, rating: 4.7, host: "Vikram Rao", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop" },
+      { name: "Banjara Hills Modern Home", city: "Hyderabad", state: "Telangana", price: 4000, rating: 4.8, host: "Harish Reddy", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop" },
+      { name: "Charminar Heritage Home", city: "Hyderabad", state: "Telangana", price: 3500, rating: 4.6, host: "Shalini Devi", image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop" },
+      { name: "Hi-Tech City Apartment", city: "Hyderabad", state: "Telangana", price: 3700, rating: 4.7, host: "Sneha Rao", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop" },
+      { name: "Chennai Marina Home", city: "Chennai", state: "Tamil Nadu", price: 3300, rating: 4.5, host: "Deepa Krishnan", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop" },
+      { name: "Mylapore Temple Stay", city: "Chennai", state: "Tamil Nadu", price: 3100, rating: 4.6, host: "Ramesh Iyer", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop" },
+      { name: "ECR Beach Villa", city: "Chennai", state: "Tamil Nadu", price: 3800, rating: 4.7, host: "Anjali Krishnan", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" },
+      { name: "T Nagar Cultural Home", city: "Chennai", state: "Tamil Nadu", price: 3200, rating: 4.5, host: "Lakshmi Venkat", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop" },
+      { name: "Kolkata Cultural Home", city: "Kolkata", state: "West Bengal", price: 2900, rating: 4.6, host: "Sourav Banerjee", image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&h=600&fit=crop" },
+      { name: "Park Street Apartment", city: "Kolkata", state: "West Bengal", price: 3200, rating: 4.7, host: "Biswajit Sarkar", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" },
+      { name: "Salt Lake Modern Stay", city: "Kolkata", state: "West Bengal", price: 2800, rating: 4.5, host: "Riya Ghosh", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" },
+      { name: "Howrah Heritage House", city: "Kolkata", state: "West Bengal", price: 2700, rating: 4.4, host: "Amit Chatterjee", image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&h=600&fit=crop" },
+      { name: "Pune Garden Villa", city: "Pune", state: "Maharashtra", price: 3500, rating: 4.7, host: "Anita Deshmukh", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop" },
+      { name: "Koregaon Park Boutique Stay", city: "Pune", state: "Maharashtra", price: 3700, rating: 4.8, host: "Dinesh Kumar", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop" },
+      { name: "Hinjewadi Tech Home", city: "Pune", state: "Maharashtra", price: 3300, rating: 4.6, host: "Priyanka Shah", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop" },
+      { name: "Jaipur Pink Palace Stay", city: "Jaipur", state: "Rajasthan", price: 4100, rating: 4.8, host: "Mahesh Rathore", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" },
+      { name: "Amber Fort View Home", city: "Jaipur", state: "Rajasthan", price: 4300, rating: 4.9, host: "Sanjay Rathore", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop" },
+      { name: "City Palace Heritage Stay", city: "Jaipur", state: "Rajasthan", price: 4500, rating: 4.8, host: "Nisha Sharma", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop" },
+      { name: "Hawa Mahal View Suite", city: "Jaipur", state: "Rajasthan", price: 4200, rating: 4.7, host: "Priya Desai", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" },
+      { name: "Kochi Backwater Home", city: "Kochi", state: "Kerala", price: 3700, rating: 4.7, host: "Suma Menon", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" },
+      { name: "Fort Kochi Heritage Villa", city: "Kochi", state: "Kerala", price: 3900, rating: 4.8, host: "Ajay Nambiar", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop" },
+      { name: "Marine Drive Apartment", city: "Kochi", state: "Kerala", price: 3600, rating: 4.6, host: "Maya Pillai", image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop" },
+      { name: "Jew Town Heritage Home", city: "Kochi", state: "Kerala", price: 3500, rating: 4.7, host: "Deepa Nair", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop" },
+      { name: "Araku Valley Cottage", city: "Araku", state: "Andhra Pradesh", price: 2600, rating: 4.5, host: "Raju Naidu", image: "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=800&h=600&fit=crop" },
+      { name: "Tribal Village Stay", city: "Araku", state: "Andhra Pradesh", price: 2800, rating: 4.6, host: "Prakash Naidu", image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop" },
+      { name: "Coffee Estate Home", city: "Araku", state: "Andhra Pradesh", price: 2700, rating: 4.5, host: "Lakshmi Bai", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" },
+      { name: "Vizag Beach Villa", city: "Vizag", state: "Andhra Pradesh", price: 3200, rating: 4.6, host: "Kavita Reddy", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop" },
+      { name: "RK Beach View Home", city: "Vizag", state: "Andhra Pradesh", price: 3400, rating: 4.7, host: "Srinivas Rao", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" },
+      { name: "Rushikonda Coastal Stay", city: "Vizag", state: "Andhra Pradesh", price: 3300, rating: 4.6, host: "Padma Lakshmi", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop" },
+      { name: "Mysuru Palace View", city: "Mysuru", state: "Karnataka", price: 3400, rating: 4.7, host: "Suresh Kumar", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" },
+      { name: "Chamundi Hills Home", city: "Mysuru", state: "Karnataka", price: 3200, rating: 4.6, host: "Mohan Das", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop" },
+      { name: "Mysore Heritage Stay", city: "Mysuru", state: "Karnataka", price: 3300, rating: 4.7, host: "Geetha Rao", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop" },
+      { name: "Ahmedabad Heritage Home", city: "Ahmedabad", state: "Gujarat", price: 2800, rating: 4.5, host: "Neha Patel", image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&h=600&fit=crop" },
+      { name: "Sabarmati Riverside Home", city: "Ahmedabad", state: "Gujarat", price: 3000, rating: 4.6, host: "Amit Patel", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop" },
+      { name: "Old City Heritage Stay", city: "Ahmedabad", state: "Gujarat", price: 2700, rating: 4.5, host: "Priya Shah", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" },
+      { name: "Lucknow Nawabi Stay", city: "Lucknow", state: "Uttar Pradesh", price: 3100, rating: 4.6, host: "Arif Khan", image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop" },
+      { name: "Hazratganj Heritage Home", city: "Lucknow", state: "Uttar Pradesh", price: 3300, rating: 4.7, host: "Zara Begum", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=600&fit=crop" },
+      { name: "Chandigarh Modern Home", city: "Chandigarh", state: "Chandigarh", price: 3300, rating: 4.7, host: "Simran Kaur", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" },
+      { name: "Rock Garden View Stay", city: "Chandigarh", state: "Chandigarh", price: 3500, rating: 4.8, host: "Rajiv Singh", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop" },
+      { name: "Indore Food Paradise Stay", city: "Indore", state: "Madhya Pradesh", price: 2700, rating: 4.5, host: "Rohit Jain", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" },
+      { name: "Sarafa Bazaar Heritage Home", city: "Indore", state: "Madhya Pradesh", price: 2900, rating: 4.6, host: "Neha Jain", image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&h=600&fit=crop" },
+      { name: "Surat Diamond City Home", city: "Surat", state: "Gujarat", price: 2900, rating: 4.6, host: "Priya Shah", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=600&fit=crop" },
+      { name: "Textile Market Stay", city: "Surat", state: "Gujarat", price: 3100, rating: 4.7, host: "Kiran Patel", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=600&fit=crop" },
+      { name: "Nagpur Orange Valley Stay", city: "Nagpur", state: "Maharashtra", price: 2600, rating: 4.4, host: "Manish Thakur", image: "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=800&h=600&fit=crop" },
+      { name: "Deekshabhoomi View Home", city: "Nagpur", state: "Maharashtra", price: 2800, rating: 4.5, host: "Priya Deshmukh", image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" }
+    ];
+
+    const guides = [
+      { name: "Rajesh Sharma", age: 38, city: "Agra", specialty: "Heritage Tours", experience: 15, rating: 4.9, languages: "Hindi, English, French", email: "rajesh.tours@gmail.com", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" },
+      { name: "Priya Desai", age: 32, city: "Jaipur", specialty: "Cultural Tours", experience: 10, rating: 4.8, languages: "Hindi, English, German", email: "priya.cultural@gmail.com", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" },
+      { name: "Mohammed Ali", age: 45, city: "Kashmir", specialty: "Adventure Tours", experience: 20, rating: 4.9, languages: "Urdu, Hindi, English", email: "ali.kashmir@gmail.com", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" },
+      { name: "Sneha Reddy", age: 29, city: "Hyderabad", specialty: "Food Tours", experience: 7, rating: 4.7, languages: "Telugu, Hindi, English", email: "sneha.foodie@gmail.com", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop" },
+      { name: "Arjun Mehta", age: 35, city: "Goa", specialty: "Beach & Water Sports", experience: 12, rating: 4.8, languages: "Konkani, Hindi, English, Portuguese", email: "arjun.beach@gmail.com", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" },
+      { name: "Lakshmi Iyer", age: 41, city: "Chennai", specialty: "Temple Tours", experience: 18, rating: 4.9, languages: "Tamil, Hindi, English", email: "lakshmi.temples@gmail.com", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop" },
+      { name: "Vikram Singh", age: 36, city: "Delhi", specialty: "Historical Tours", experience: 14, rating: 4.8, languages: "Hindi, English, Spanish", email: "vikram.history@gmail.com", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" },
+      { name: "Anita Kapoor", age: 33, city: "Mumbai", specialty: "Bollywood Tours", experience: 9, rating: 4.7, languages: "Hindi, Marathi, English", email: "anita.bollywood@gmail.com", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop" },
+      { name: "Suresh Kumar", age: 42, city: "Bengaluru", specialty: "Tech & Garden Tours", experience: 16, rating: 4.6, languages: "Kannada, Hindi, English", email: "suresh.tech@gmail.com", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" },
+      { name: "Deepa Nair", age: 30, city: "Kochi", specialty: "Backwater Tours", experience: 8, rating: 4.8, languages: "Malayalam, Hindi, English", email: "deepa.backwaters@gmail.com", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop" },
+      { name: "Ravi Gupta", age: 39, city: "Darjeeling", specialty: "Tea Estate Tours", experience: 15, rating: 4.8, languages: "Bengali, Nepali, Hindi, English", email: "ravi.tea@gmail.com", image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&h=400&fit=crop" },
+      { name: "Kavita Reddy", age: 28, city: "Vizag", specialty: "Beach & Caves", experience: 6, rating: 4.6, languages: "Telugu, Hindi, English", email: "kavita.coastal@gmail.com", image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=400&fit=crop" },
+      { name: "Amit Patel", age: 44, city: "Ahmedabad", specialty: "Heritage & Textiles", experience: 19, rating: 4.7, languages: "Gujarati, Hindi, English", email: "amit.heritage@gmail.com", image: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=400&h=400&fit=crop" },
+      { name: "Neha Verma", age: 31, city: "Shimla", specialty: "Mountain Trekking", experience: 9, rating: 4.8, languages: "Hindi, English", email: "neha.mountains@gmail.com", image: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop" },
+      { name: "Mahesh Rathore", age: 37, city: "Jaipur", specialty: "Palace & Fort Tours", experience: 13, rating: 4.9, languages: "Hindi, English, Japanese", email: "mahesh.palaces@gmail.com", image: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=400&h=400&fit=crop" },
+      { name: "Suma Menon", age: 34, city: "Kochi", specialty: "Spice & Culture Tours", experience: 11, rating: 4.7, languages: "Malayalam, Tamil, Hindi, English", email: "suma.spices@gmail.com", image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=400&fit=crop" },
+      { name: "Sourav Banerjee", age: 40, city: "Kolkata", specialty: "Literature & Art Tours", experience: 17, rating: 4.8, languages: "Bengali, Hindi, English", email: "sourav.culture@gmail.com", image: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=400&h=400&fit=crop" },
+      { name: "Simran Kaur", age: 27, city: "Chandigarh", specialty: "Modern Architecture", experience: 5, rating: 4.5, languages: "Punjabi, Hindi, English", email: "simran.modern@gmail.com", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=400&fit=crop" },
+      { name: "Karan Singh", age: 43, city: "Mumbai", specialty: "Street Food Tours", experience: 18, rating: 4.9, languages: "Hindi, Marathi, English", email: "karan.street@gmail.com", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" },
+      { name: "Meera Joshi", age: 26, city: "Mumbai", specialty: "Photography Tours", experience: 4, rating: 4.6, languages: "Hindi, English", email: "meera.photo@gmail.com", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" },
+      { name: "Rahul Khanna", age: 39, city: "Delhi", specialty: "Market & Shopping Tours", experience: 12, rating: 4.7, languages: "Hindi, English, French", email: "rahul.markets@gmail.com", image: "https://images.unsplash.com/photo-1557862921-37829c790f19?w=400&h=400&fit=crop" },
+      { name: "Divya Menon", age: 31, city: "Delhi", specialty: "Culinary Tours", experience: 8, rating: 4.8, languages: "Hindi, English", email: "divya.culinary@gmail.com", image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" },
+      { name: "Aditya Kapoor", age: 35, city: "Bengaluru", specialty: "Craft Beer Tours", experience: 7, rating: 4.5, languages: "Kannada, Hindi, English", email: "aditya.beer@gmail.com", image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop" },
+      { name: "Pooja Nair", age: 28, city: "Bengaluru", specialty: "Startup & Innovation Tours", experience: 5, rating: 4.6, languages: "Kannada, English", email: "pooja.startups@gmail.com", image: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=400&h=400&fit=crop" },
+      { name: "Ramesh Iyer", age: 47, city: "Chennai", specialty: "Classical Music Tours", experience: 22, rating: 4.9, languages: "Tamil, Hindi, English", email: "ramesh.music@gmail.com", image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=400&h=400&fit=crop" },
+      { name: "Anjali Krishnan", age: 33, city: "Chennai", specialty: "Silk Saree Shopping", experience: 9, rating: 4.7, languages: "Tamil, English", email: "anjali.silk@gmail.com", image: "https://images.unsplash.com/photo-1601288496920-b6154fe3626a?w=400&h=400&fit=crop" },
+      { name: "Harish Rao", age: 36, city: "Hyderabad", specialty: "Biryani Food Trails", experience: 11, rating: 4.8, languages: "Telugu, Hindi, English", email: "harish.biryani@gmail.com", image: "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=400&h=400&fit=crop" },
+      { name: "Shalini Devi", age: 29, city: "Hyderabad", specialty: "IT City Tours", experience: 6, rating: 4.5, languages: "Telugu, English", email: "shalini.tech@gmail.com", image: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=400&h=400&fit=crop" },
+      { name: "Dinesh Kumar", age: 41, city: "Pune", specialty: "Historical Forts", experience: 16, rating: 4.8, languages: "Marathi, Hindi, English", email: "dinesh.forts@gmail.com", image: "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=400&h=400&fit=crop" },
+      { name: "Priyanka Deshmukh", age: 30, city: "Pune", specialty: "Osho & Spiritual Tours", experience: 7, rating: 4.6, languages: "Marathi, Hindi, English", email: "priyanka.spiritual@gmail.com", image: "https://images.unsplash.com/photo-1590086782957-93c06ef21604?w=400&h=400&fit=crop" },
+      { name: "Sanjay Rathore", age: 39, city: "Jaipur", specialty: "Gemstone Shopping", experience: 14, rating: 4.7, languages: "Hindi, English", email: "sanjay.gems@gmail.com", image: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop" },
+      { name: "Nisha Sharma", age: 27, city: "Jaipur", specialty: "Traditional Handicrafts", experience: 5, rating: 4.5, languages: "Hindi, English", email: "nisha.crafts@gmail.com", image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=400&fit=crop" },
+      { name: "Carlos Fernandes", age: 44, city: "Goa", specialty: "Church Heritage Tours", experience: 19, rating: 4.9, languages: "Konkani, Portuguese, English", email: "carlos.churches@gmail.com", image: "https://images.unsplash.com/photo-1628157588553-5eeea00af15c?w=400&h=400&fit=crop" },
+      { name: "Rita D'Souza", age: 32, city: "Goa", specialty: "Nightlife & Party Guide", experience: 8, rating: 4.6, languages: "Konkani, Hindi, English", email: "rita.nightlife@gmail.com", image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=400&h=400&fit=crop" },
+      { name: "Ajay Nambiar", age: 38, city: "Kochi", specialty: "Kathakali Dance Tours", experience: 13, rating: 4.8, languages: "Malayalam, English", email: "ajay.kathakali@gmail.com", image: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=400&h=400&fit=crop" },
+      { name: "Maya Pillai", age: 29, city: "Kochi", specialty: "Jewish Heritage", experience: 6, rating: 4.5, languages: "Malayalam, Hindi, English", email: "maya.jewish@gmail.com", image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop" },
+      { name: "Biswajit Sarkar", age: 45, city: "Kolkata", specialty: "Durga Puja Tours", experience: 20, rating: 4.9, languages: "Bengali, Hindi, English", email: "biswajit.puja@gmail.com", image: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=400&h=400&fit=crop" },
+      { name: "Riya Ghosh", age: 28, city: "Kolkata", specialty: "Sweet Shops Trail", experience: 5, rating: 4.6, languages: "Bengali, English", email: "riya.sweets@gmail.com", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop" },
+      { name: "Manish Thakur", age: 37, city: "Ooty", specialty: "Tea Gardens Tours", experience: 12, rating: 4.7, languages: "Tamil, Hindi, English", email: "manish.tea@gmail.com", image: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=400&h=400&fit=crop" },
+      { name: "Deepika Murugan", age: 31, city: "Ooty", specialty: "Nature Photography", experience: 7, rating: 4.6, languages: "Tamil, English", email: "deepika.nature@gmail.com", image: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&h=400&fit=crop" },
+      { name: "Ranjit Singh", age: 46, city: "Kashmir", specialty: "Skiing & Winter Sports", experience: 21, rating: 4.9, languages: "Kashmiri, Urdu, Hindi, English", email: "ranjit.ski@gmail.com", image: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400&h=400&fit=crop" },
+      { name: "Fatima Khan", age: 30, city: "Kashmir", specialty: "Houseboat Experiences", experience: 8, rating: 4.7, languages: "Kashmiri, Urdu, English", email: "fatima.houseboat@gmail.com", image: "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=400&h=400&fit=crop" },
+      { name: "Ashok Thapa", age: 42, city: "Darjeeling", specialty: "Mountain Trekking", experience: 17, rating: 4.8, languages: "Nepali, Hindi, English", email: "ashok.trek@gmail.com", image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=400&h=400&fit=crop" },
+      { name: "Sunita Rai", age: 34, city: "Darjeeling", specialty: "Buddhist Monastery Tours", experience: 10, rating: 4.7, languages: "Nepali, Hindi, English", email: "sunita.monastery@gmail.com", image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop" },
+      { name: "Vinay Kumar", age: 40, city: "Shimla", specialty: "Colonial Architecture", experience: 15, rating: 4.8, languages: "Hindi, English", email: "vinay.colonial@gmail.com", image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&h=400&fit=crop" },
+      { name: "Sheetal Negi", age: 26, city: "Shimla", specialty: "Apple Orchard Tours", experience: 4, rating: 4.5, languages: "Hindi, English", email: "sheetal.orchards@gmail.com", image: "https://images.unsplash.com/photo-1548142813-c348350df52b?w=400&h=400&fit=crop" },
+      { name: "Prakash Naidu", age: 38, city: "Araku", specialty: "Tribal Village Tours", experience: 13, rating: 4.7, languages: "Telugu, Hindi, English", email: "prakash.tribal@gmail.com", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" },
+      { name: "Lakshmi Bai", age: 35, city: "Araku", specialty: "Coffee Plantation Tours", experience: 11, rating: 4.6, languages: "Telugu, English", email: "lakshmi.coffee@gmail.com", image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" },
+      { name: "Srinivas Rao", age: 41, city: "Vizag", specialty: "Submarine Museum Tours", experience: 16, rating: 4.8, languages: "Telugu, Hindi, English", email: "srini.submarine@gmail.com", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" },
+      { name: "Padma Lakshmi", age: 29, city: "Vizag", specialty: "Coastal Fishing Tours", experience: 6, rating: 4.5, languages: "Telugu, English", email: "padma.fishing@gmail.com", image: "https://images.unsplash.com/photo-1581403341630-a6e0b9d2d257?w=400&h=400&fit=crop" },
+      { name: "Mohan Das", age: 44, city: "Mysuru", specialty: "Palace History Tours", experience: 19, rating: 4.9, languages: "Kannada, Hindi, English", email: "mohan.palace@gmail.com", image: "https://images.unsplash.com/photo-1562788869-4ed32648eb72?w=400&h=400&fit=crop" },
+      { name: "Geetha Rao", age: 32, city: "Mysuru", specialty: "Yoga Retreats", experience: 9, rating: 4.7, languages: "Kannada, English", email: "geetha.yoga@gmail.com", image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" }
+    ];
+
+    // State management
+    let currentUserType = 'traveler';
+    let selectedDestinations = [];
+    let currentPage = 'home';
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    // Initialize app
+    async function init() {
+      setupLoginForm();
+      setupPreferencesPage();
+      setupMainApp();
+      
+      if (window.dataSdk) {
+        const handler = {
+          onDataChanged(data) {
+            allBookings = data.filter(d => d.record_type === 'booking');
+            
+            if (currentPage === 'bookings') {
+              renderBookings();
+              renderBookingStats();
+            }
+          }
+        };
+        
+        const initResult = await window.dataSdk.init(handler);
+        if (!initResult.isOk) {
+          console.error('Failed to initialize SDK');
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            updateUIFromConfig(config);
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => {
+                  config.secondary_action_color = value;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["site_title", config.site_title || defaultConfig.site_title],
+            ["tagline", config.tagline || defaultConfig.tagline],
+            ["contact_name_1", config.contact_name_1 || defaultConfig.contact_name_1],
+            ["contact_phone_1", config.contact_phone_1 || defaultConfig.contact_phone_1],
+            ["contact_name_2", config.contact_name_2 || defaultConfig.contact_name_2],
+            ["contact_phone_2", config.contact_phone_2 || defaultConfig.contact_phone_2],
+            ["contact_name_3", config.contact_name_3 || defaultConfig.contact_name_3],
+            ["contact_phone_3", config.contact_phone_3 || defaultConfig.contact_phone_3]
+          ])
+        });
+      }
+    }
+
+    function updateUIFromConfig(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif';
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      const loginPage = document.getElementById('login-page');
+      if (loginPage) {
+        loginPage.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 50%, ${bgColor} 100%)`;
+      }
+
+      const prefsPage = document.getElementById('preferences-page');
+      if (prefsPage) {
+        prefsPage.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${primaryColor} 100%)`;
+      }
+
+      const mainApp = document.getElementById('main-app');
+      if (mainApp) {
+        mainApp.style.background = `linear-gradient(180deg, ${bgColor} 0%, ${surfaceColor} 100%)`;
+      }
+
+      const navbar = document.querySelector('.navbar');
+      if (navbar) {
+        navbar.style.background = `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`;
+      }
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.background = surfaceColor;
+      });
+
+      document.querySelectorAll('.card-title, .section-title').forEach(el => {
+        el.style.color = textColor;
+        el.style.fontSize = `${baseSize * 1.5}px`;
+      });
+
+      document.querySelectorAll('.card-subtitle, .card-detail-value').forEach(el => {
+        el.style.color = secondaryColor;
+        el.style.fontSize = `${baseSize * 0.9}px`;
+      });
+
+      document.querySelectorAll('.submit-btn, .user-type-btn.active, .filter-btn.active').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`;
+      });
+
+      document.querySelectorAll('.card-price').forEach(el => {
+        el.style.color = primaryColor;
+      });
+
+      const siteTitle = config.site_title || defaultConfig.site_title;
+      const tagline = config.tagline || defaultConfig.tagline;
+
+      const loginLogo = document.getElementById('login-logo');
+      if (loginLogo) loginLogo.textContent = siteTitle;
+
+      const loginTagline = document.getElementById('login-tagline');
+      if (loginTagline) loginTagline.textContent = tagline.toUpperCase();
+
+      const navbarLogo = document.getElementById('navbar-logo');
+      if (navbarLogo) navbarLogo.textContent = siteTitle;
+
+      const contactName1 = document.getElementById('contact-name-1');
+      if (contactName1) contactName1.textContent = config.contact_name_1 || defaultConfig.contact_name_1;
+
+      const contactPhone1 = document.getElementById('contact-phone-1');
+      if (contactPhone1) contactPhone1.textContent = `📞 ${config.contact_phone_1 || defaultConfig.contact_phone_1}`;
+
+      const contactName2 = document.getElementById('contact-name-2');
+      if (contactName2) contactName2.textContent = config.contact_name_2 || defaultConfig.contact_name_2;
+
+      const contactPhone2 = document.getElementById('contact-phone-2');
+      if (contactPhone2) contactPhone2.textContent = `📞 ${config.contact_phone_2 || defaultConfig.contact_phone_2}`;
+
+      const contactName3 = document.getElementById('contact-name-3');
+      if (contactName3) contactName3.textContent = config.contact_name_3 || defaultConfig.contact_name_3;
+
+      const contactPhone3 = document.getElementById('contact-phone-3');
+      if (contactPhone3) contactPhone3.textContent = `📞 ${config.contact_phone_3 || defaultConfig.contact_phone_3}`;
+    }
+
+    function setupLoginForm() {
+      const userTypeBtns = document.querySelectorAll('.user-type-btn');
+      const businessFields = document.getElementById('business-fields');
+      const guideSpecialty = document.getElementById('guide-specialty');
+      const guideExperience = document.getElementById('guide-experience');
+
+      userTypeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          userTypeBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentUserType = btn.dataset.type;
+
+          if (currentUserType === 'host' || currentUserType === 'guide') {
+            businessFields.classList.add('active');
+            if (currentUserType === 'guide') {
+              guideSpecialty.style.display = 'block';
+              guideExperience.style.display = 'block';
+            } else {
+              guideSpecialty.style.display = 'none';
+              guideExperience.style.display = 'none';
+            }
+          } else {
+            businessFields.classList.remove('active');
+          }
+        });
+      });
+
+      const loginForm = document.getElementById('login-form');
+      const submitBtn = document.getElementById('login-submit');
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Processing...';
+
+        const formData = {
+          record_type: 'user',
+          user_type: currentUserType,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          timestamp: new Date().toISOString()
+        };
+
+        if (currentUserType !== 'traveler') {
+          formData.business_name = document.getElementById('business-name').value;
+          formData.business_location = document.getElementById('business-location').value;
+          formData.business_description = document.getElementById('business-description').value;
+
+          if (currentUserType === 'guide') {
+            formData.specialty = document.getElementById('specialty').value;
+            formData.experience_years = parseInt(document.getElementById('experience').value) || 0;
+          }
+        }
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(formData);
+          if (result.isOk) {
+            if (currentUserType === 'traveler') {
+              showPage('preferences-page');
+            } else {
+              showPage('main-app');
+              renderMainContent();
+            }
+          } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Continue';
+          }
+        } else {
+          if (currentUserType === 'traveler') {
+            showPage('preferences-page');
+          } else {
+            showPage('main-app');
+            renderMainContent();
+          }
+        }
+      });
+    }
+
+    function setupPreferencesPage() {
+      const grid = document.getElementById('destination-grid');
+      destinations.forEach(dest => {
+        const card = document.createElement('div');
+        card.className = 'destination-card';
+        card.innerHTML = `
+          <div class="destination-icon">${dest.icon}</div>
+          <div class="destination-name">${dest.name}</div>
+          <div class="destination-country">${dest.country}</div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (card.classList.contains('selected')) {
+            card.classList.remove('selected');
+            selectedDestinations = selectedDestinations.filter(d => d !== dest.name);
+          } else {
+            card.classList.add('selected');
+            selectedDestinations.push(dest.name);
+          }
+          updateSelectedCount();
+        });
+
+        grid.appendChild(card);
+      });
+
+      const submitBtn = document.getElementById('preferences-submit');
+      submitBtn.addEventListener('click', async () => {
+        if (selectedDestinations.length >= 3) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Saving preferences...';
+
+          const country = document.getElementById('country-input').value;
+          const preferences = {
+            record_type: 'preferences',
+            country: country,
+            preferences: selectedDestinations.join(', '),
+            timestamp: new Date().toISOString()
+          };
+
+          if (window.dataSdk) {
+            const result = await window.dataSdk.create(preferences);
+            if (result.isOk) {
+              showPage('main-app');
+              renderMainContent();
+            } else {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Start Exploring';
+            }
+          } else {
+            showPage('main-app');
+            renderMainContent();
+          }
+        }
+      });
+    }
+
+    function updateSelectedCount() {
+      const countEl = document.getElementById('selected-count');
+      const submitBtn = document.getElementById('preferences-submit');
+      countEl.textContent = `Selected: ${selectedDestinations.length}/3 (minimum)`;
+
+      if (selectedDestinations.length >= 3) {
+        submitBtn.disabled = false;
+      } else {
+        submitBtn.disabled = true;
+      }
+    }
+
+    function setupMainApp() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          currentPage = link.dataset.page;
+          showContent(currentPage);
+        });
+      });
+
+      const searchBar = document.getElementById('search-bar');
+      searchBar.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        renderMainContent();
+      });
+
+      const bookingForm = document.getElementById('booking-form');
+      const bookingSubmit = document.getElementById('booking-submit');
+
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        bookingSubmit.disabled = true;
+        bookingSubmit.textContent = 'Creating Booking...';
+
+        const type = document.getElementById('booking-type').value;
+        const location = document.getElementById('booking-location').value;
+        const checkin = document.getElementById('booking-checkin').value;
+        const checkout = document.getElementById('booking-checkout').value;
+        const guests = parseInt(document.getElementById('booking-guests').value);
+
+        const nights = Math.ceil((new Date(checkout) - new Date(checkin)) / (1000 * 60 * 60 * 24));
+        const pricePerNight = type === 'both' ? 5000 : type === 'guide' ? 1500 : 3500;
+        const totalPrice = nights * pricePerNight * guests;
+
+        const bookingData = {
+          record_type: 'booking',
+          booking_type: type,
+          booking_location: location,
+          checkin_date: checkin,
+          checkout_date: checkout,
+          guests: guests,
+          status: 'upcoming',
+          total_price: totalPrice,
+          timestamp: new Date().toISOString()
+        };
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(bookingData);
+          if (result.isOk) {
+            bookingForm.reset();
+            bookingSubmit.textContent = 'Booking Created Successfully!';
+            setTimeout(() => {
+              bookingSubmit.disabled = false;
+              bookingSubmit.textContent = 'Create Booking';
+            }, 2000);
+          } else {
+            bookingSubmit.textContent = 'Error - Try Again';
+            bookingSubmit.disabled = false;
+          }
+        } else {
+          bookingSubmit.disabled = false;
+          bookingSubmit.textContent = 'Create Booking';
+        }
+      });
+
+      const statusFilters = document.querySelectorAll('#bookings-content .filter-btn');
+      statusFilters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          statusFilters.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.status;
+          renderBookings();
+        });
+      });
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function showContent(page) {
+      document.querySelectorAll('.page-content').forEach(content => {
+        content.style.display = 'none';
+      });
+      document.getElementById(`${page}-content`).style.display = 'block';
+      renderMainContent();
+    }
+
+    let allBookings = [];
+
+    function renderMainContent() {
+      if (currentPage === 'home') {
+        renderWonders();
+        renderFeaturedStays();
+      } else if (currentPage === 'stays') {
+        renderStays();
+      } else if (currentPage === 'hosts') {
+        renderHosts();
+      } else if (currentPage === 'guides') {
+        renderGuides();
+      } else if (currentPage === 'cities') {
+        renderCities();
+      } else if (currentPage === 'bookings') {
+        renderBookings();
+        renderBookingStats();
+      }
+    }
+
+    function renderBookingStats() {
+      const statsContainer = document.getElementById('bookings-stats');
+      
+      const upcoming = allBookings.filter(b => b.status === 'upcoming').length;
+      const completed = allBookings.filter(b => b.status === 'completed').length;
+      const cancelled = allBookings.filter(b => b.status === 'cancelled').length;
+      const totalSpent = allBookings.filter(b => b.status !== 'cancelled').reduce((sum, b) => sum + (b.total_price || 0), 0);
+
+      statsContainer.innerHTML = `
+        <div style="background: linear-gradient(135deg, #E8B4F0, #C5A8E8); padding: 25px; border-radius: 16px; text-align: center;">
+          <div style="font-size: 36px; font-weight: 700; color: white; margin-bottom: 8px;">${allBookings.length}</div>
+          <div style="color: white; font-size: 14px; opacity: 0.9;">Total Bookings</div>
+        </div>
+        <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+          <div style="font-size: 36px; font-weight: 700; color: #4CAF50; margin-bottom: 8px;">${upcoming}</div>
+          <div style="color: #7B68A8; font-size: 14px;">Upcoming Trips</div>
+        </div>
+        <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+          <div style="font-size: 36px; font-weight: 700; color: #2196F3; margin-bottom: 8px;">${completed}</div>
+          <div style="color: #7B68A8; font-size: 14px;">Completed</div>
+        </div>
+        <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+          <div style="font-size: 24px; font-weight: 700; color: #E8B4F0; margin-bottom: 8px;">₹${totalSpent.toLocaleString()}</div>
+          <div style="color: #7B68A8; font-size: 14px;">Total Spent</div>
+        </div>
+      `;
+    }
+
+    function renderBookings() {
+      const grid = document.getElementById('bookings-grid');
+      grid.innerHTML = '';
+
+      let filtered = allBookings;
+      if (currentFilter !== 'all') {
+        filtered = allBookings.filter(b => b.status === currentFilter);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #9B7EBD; font-size: 18px;">No bookings found. Create your first booking above! ✈️</div>';
+        return;
+      }
+
+      filtered.forEach(booking => {
+        const checkin = new Date(booking.checkin_date);
+        const checkout = new Date(booking.checkout_date);
+        const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+
+        const statusColors = {
+          upcoming: '#4CAF50',
+          completed: '#2196F3',
+          cancelled: '#F44336'
+        };
+
+        const statusIcons = {
+          upcoming: '🎫',
+          completed: '✅',
+          cancelled: '❌'
+        };
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div class="card-title">${booking.booking_location}</div>
+              <div style="background: ${statusColors[booking.status]}; color: white; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;">
+                ${statusIcons[booking.status]} ${booking.status.toUpperCase()}
+              </div>
+            </div>
+            <div class="guide-info">
+              <div class="guide-detail">
+                <span class="guide-detail-label">Type:</span>
+                <span class="guide-detail-value">${booking.booking_type === 'both' ? 'Homestay + Guide' : booking.booking_type === 'guide' ? 'Guide Service' : 'Homestay'}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Check-in:</span>
+                <span class="guide-detail-value">${checkin.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Check-out:</span>
+                <span class="guide-detail-value">${checkout.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Duration:</span>
+                <span class="guide-detail-value">${nights} night${nights > 1 ? 's' : ''}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Guests:</span>
+                <span class="guide-detail-value">${booking.guests} ${booking.guests > 1 ? 'people' : 'person'}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Total Price:</span>
+                <span class="guide-detail-value" style="font-size: 18px; font-weight: 700; color: #E8B4F0;">₹${booking.total_price.toLocaleString()}</span>
+              </div>
+            </div>
+            ${booking.status === 'upcoming' ? `
+              <div style="display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 2px solid #F5F5FF;">
+                <button onclick="updateBookingStatus('${booking.__backendId}', 'completed')" style="flex: 1; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Complete</button>
+                <button onclick="updateBookingStatus('${booking.__backendId}', 'cancelled')" style="flex: 1; padding: 10px; background: #F44336; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Cancel</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    window.updateBookingStatus = async function(bookingId, newStatus) {
+      const booking = allBookings.find(b => b.__backendId === bookingId);
+      if (!booking) return;
+
+      booking.status = newStatus;
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.update(booking);
+        if (result.isOk) {
+          renderBookings();
+          renderBookingStats();
+        }
+      }
+    };
+
+    function renderWonders() {
+      const grid = document.getElementById('wonders-grid');
+      grid.innerHTML = '';
+      
+      sevenWonders.forEach(wonder => {
+        if (searchQuery && !wonder.name.toLowerCase().includes(searchQuery) && 
+            !wonder.location.toLowerCase().includes(searchQuery)) {
+          return;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${wonder.image}" alt="${wonder.name}" class="card-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          <div class="card-content">
+            <div class="card-title">${wonder.name}</div>
+            <div class="card-subtitle">📍 ${wonder.location}</div>
+            <div class="card-subtitle">🏠 Nearby homestays available</div>
+            <div class="card-details">
+              <div class="card-price">₹${wonder.price}/day</div>
+              <div class="card-rating">⭐ ${wonder.rating}</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFeaturedStays() {
+      const grid = document.getElementById('featured-stays-grid');
+      grid.innerHTML = '';
+      
+      homestays.slice(0, 6).forEach(stay => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${stay.image}" alt="${stay.name}" class="card-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          <div class="card-content">
+            <div class="card-title">${stay.name}</div>
+            <div class="card-subtitle">📍 ${stay.city}, ${stay.state}</div>
+            <div class="card-subtitle">👤 Hosted by ${stay.host}</div>
+            <div class="card-details">
+              <div class="card-price">₹${stay.price}/day</div>
+              <div class="card-rating">⭐ ${stay.rating}</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderStays() {
+      const grid = document.getElementById('stays-grid');
+      const filtersContainer = document.getElementById('stays-filters');
+      
+      const citiesSet = [...new Set(homestays.map(s => s.city))];
+      filtersContainer.innerHTML = '<button class="filter-btn active" data-filter="all">All Cities</button>';
+      citiesSet.forEach(city => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.textContent = city;
+        btn.dataset.filter = city;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = city;
+          renderStayCards();
+        });
+        filtersContainer.appendChild(btn);
+      });
+
+      document.querySelector('.filter-btn[data-filter="all"]').addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+        currentFilter = 'all';
+        renderStayCards();
+      });
+
+      renderStayCards();
+    }
+
+    function renderStayCards() {
+      const grid = document.getElementById('stays-grid');
+      grid.innerHTML = '';
+      
+      let filtered = homestays;
+      if (currentFilter !== 'all') {
+        filtered = homestays.filter(s => s.city === currentFilter);
+      }
+      if (searchQuery) {
+        filtered = filtered.filter(s => 
+          s.name.toLowerCase().includes(searchQuery) ||
+          s.city.toLowerCase().includes(searchQuery) ||
+          s.host.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      filtered.forEach(stay => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${stay.image}" alt="${stay.name}" class="card-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          <div class="card-content">
+            <div class="card-title">${stay.name}</div>
+            <div class="card-subtitle">📍 ${stay.city}, ${stay.state}</div>
+            <div class="card-subtitle">👤 Hosted by ${stay.host}</div>
+            <div class="card-details">
+              <div class="card-price">₹${stay.price}/day</div>
+              <div class="card-rating">⭐ ${stay.rating}</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderHosts() {
+      const grid = document.getElementById('hosts-grid');
+      grid.innerHTML = '';
+
+      homestays.forEach(stay => {
+        if (searchQuery && !stay.host.toLowerCase().includes(searchQuery) && 
+            !stay.city.toLowerCase().includes(searchQuery)) {
+          return;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-content">
+            <div class="card-title">👤 ${stay.host}</div>
+            <div class="card-subtitle">Property: ${stay.name}</div>
+            <div class="card-subtitle">📍 ${stay.city}, ${stay.state}</div>
+            <div class="guide-info">
+              <div class="guide-detail">
+                <span class="guide-detail-label">Rating:</span>
+                <span class="guide-detail-value">⭐ ${stay.rating}/5.0</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Price Range:</span>
+                <span class="guide-detail-value">₹${stay.price}/day</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Property Type:</span>
+                <span class="guide-detail-value">Homestay</span>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGuides() {
+      const grid = document.getElementById('guides-grid');
+      const filtersContainer = document.getElementById('guides-filters');
+      
+      const citiesSet = [...new Set(guides.map(g => g.city))];
+      filtersContainer.innerHTML = '<button class="filter-btn active" data-filter="all">All Cities</button>';
+      citiesSet.forEach(city => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.textContent = city;
+        btn.dataset.filter = city;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#guides-filters .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = city;
+          renderGuideCards();
+        });
+        filtersContainer.appendChild(btn);
+      });
+
+      document.querySelector('#guides-filters .filter-btn[data-filter="all"]').addEventListener('click', () => {
+        document.querySelectorAll('#guides-filters .filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('#guides-filters .filter-btn[data-filter="all"]').classList.add('active');
+        currentFilter = 'all';
+        renderGuideCards();
+      });
+
+      renderGuideCards();
+    }
+
+    function renderGuideCards() {
+      const grid = document.getElementById('guides-grid');
+      grid.innerHTML = '';
+      
+      let filtered = guides;
+      if (currentFilter !== 'all') {
+        filtered = guides.filter(g => g.city === currentFilter);
+      }
+      if (searchQuery) {
+        filtered = filtered.filter(g => 
+          g.name.toLowerCase().includes(searchQuery) ||
+          g.city.toLowerCase().includes(searchQuery) ||
+          g.specialty.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      filtered.forEach(guide => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${guide.image}" alt="${guide.name}" class="card-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+          <div class="card-content">
+            <div class="card-title">${guide.name}</div>
+            <div class="card-subtitle">🎯 ${guide.specialty}</div>
+            <div class="card-subtitle">📍 ${guide.city}</div>
+            <div class="guide-info">
+              <div class="guide-detail">
+                <span class="guide-detail-label">Age:</span>
+                <span class="guide-detail-value">${guide.age} years</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Experience:</span>
+                <span class="guide-detail-value">${guide.experience} years</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Languages:</span>
+                <span class="guide-detail-value">${guide.languages}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Email:</span>
+                <span class="guide-detail-value">${guide.email}</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Rating:</span>
+                <span class="guide-detail-value">⭐ ${guide.rating}/5.0</span>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCities() {
+      const grid = document.getElementById('cities-grid');
+      grid.innerHTML = '';
+
+      cities.forEach(city => {
+        if (searchQuery && !city.name.toLowerCase().includes(searchQuery) && 
+            !city.state.toLowerCase().includes(searchQuery)) {
+          return;
+        }
+
+        const cityStays = homestays.filter(s => s.city === city.name);
+        const cityGuides = guides.filter(g => g.city === city.name);
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-content">
+            <div class="card-title">${city.icon} ${city.name}</div>
+            <div class="card-subtitle">📍 ${city.state}, ${city.country}</div>
+            <div class="guide-info">
+              <div class="guide-detail">
+                <span class="guide-detail-label">Available Homestays:</span>
+                <span class="guide-detail-value">${cityStays.length} properties</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Local Guides:</span>
+                <span class="guide-detail-value">${cityGuides.length} guides</span>
+              </div>
+              <div class="guide-detail">
+                <span class="guide-detail-label">Average Price:</span>
+                <span class="guide-detail-value">₹${cityStays.length > 0 ? Math.round(cityStays.reduce((sum, s) => sum + s.price, 0) / cityStays.length) : 'N/A'}/day</span>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a66800cb1485403',t:'MTc2NDQ2NTM5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
